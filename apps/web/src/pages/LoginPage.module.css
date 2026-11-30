@@ -1,0 +1,117 @@
+.page {
+  --glow-x: 50%;
+  --glow-y: 45%;
+  --card-shift-x: 0px;
+  --card-shift-y: 0px;
+  --card-rotate-x: 0deg;
+  --card-rotate-y: 0deg;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 32px 20px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle 420px at var(--glow-x) var(--glow-y), rgb(218 224 235 / 35%), transparent 75%),
+    linear-gradient(145deg, #fff 0%, #fcfcfd 55%, #f8f9fb 100%);
+}
+
+.content {
+  width: min(440px, 100%);
+  position: relative;
+}
+
+.brand {
+  margin: 0 0 36px;
+  color: #1c2430;
+  font-size: clamp(23px, 3vw, 31px);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.card {
+  padding: 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border: 1px solid #e8ebef;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 96%);
+  box-shadow: 0 26px 70px rgb(34 43 58 / 7%), 0 3px 12px rgb(34 43 58 / 3%);
+}
+
+.card label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #414b59;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card input {
+  width: 100%;
+  height: 50px;
+  padding: 0 15px;
+  border: 1px solid #dfe3e8;
+  border-radius: 11px;
+  outline: 0;
+  background: #fdfdfe;
+  color: #1c2430;
+  font-size: 15px;
+  font-weight: 400;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.card input:hover { border-color: #c8cfd8; }
+.card input:focus { border-color: #697890; background: #fff; box-shadow: 0 0 0 4px rgb(105 120 144 / 12%); }
+
+.card button {
+  height: 50px;
+  margin-top: 5px;
+  border: 1px solid #1c2430;
+  border-radius: 11px;
+  background: #1c2430;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 20px rgb(28 36 48 / 13%);
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.card button:hover:not(:disabled) { background: #303b4d; box-shadow: 0 13px 23px rgb(28 36 48 / 17%); transform: translateY(-1px); }
+.card button:active:not(:disabled) { transform: translateY(0); }
+.card button:disabled { opacity: 0.7; cursor: wait; }
+
+.error {
+  padding: 11px 13px;
+  border: 1px solid #f2d9db;
+  border-radius: 10px;
+  background: #fff5f5;
+  color: #a72d35;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card {
+    transform: perspective(900px) translate3d(var(--card-shift-x), var(--card-shift-y), 0)
+      rotateX(var(--card-rotate-x)) rotateY(var(--card-rotate-y));
+    transition: transform 350ms ease, box-shadow 180ms ease;
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page { background: linear-gradient(145deg, #fff 0%, #fcfcfd 55%, #f8f9fb 100%); }
+  .card input, .card button { transition: none; }
+}
+
+@media (max-width: 480px) {
+  .page { padding: 28px 18px; }
+  .brand { margin-bottom: 28px; }
+  .card { padding: 27px 24px; }
+}

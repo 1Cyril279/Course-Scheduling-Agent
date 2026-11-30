@@ -1,0 +1,29 @@
+.layout { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.layout > * { min-width: 0; }
+.actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.dayAssignments { display: grid; grid-template-columns: repeat(7, minmax(120px, 1fr)); gap: 8px; overflow-x: auto; }
+.dayAssignments > div { min-width: 120px; padding: 10px; display: grid; gap: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-muted); }
+.dayAssignments label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+.dayAssignments select { height: 34px; min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: white; font-size: 12px; }
+.profileActions { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+.profileActions label { display: grid; gap: 4px; min-width: 180px; font-size: 12px; color: var(--muted); }
+.profileActions input { height: 34px; padding: 0 9px; border: 1px solid var(--line); border-radius: 8px; background: white; font-size: 13px; color: var(--ink); }
+.blockTable { width: 100%; min-width: 0; max-width: 100%; margin: 12px 0; display: grid; gap: 5px; overflow-x: auto; }
+.blockHead, .blockRow { min-width: 1260px; display: grid; grid-template-columns: 1.35fr 1fr 96px 72px 72px 104px 68px 126px 82px 108px; gap: 6px; align-items: center; }
+.blockHead { color: var(--muted); font-size: 12px; font-weight: 700; }
+.blockRow { padding: 6px; border: 1px solid var(--line); border-radius: 9px; background: #fafbfc; }
+.blockRow input, .blockRow select, .bandTitle input { width: 100%; min-width: 0; height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: white; font-size: 12px; }
+.blockRow output { font-size: 12px; color: var(--muted); }
+.blockRow button, .bandTitle button { width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--muted); }
+.blockRow button:last-child, .bandTitle button { color: var(--danger); }
+.rowActions { display: flex; gap: 2px; }
+.chain { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+.bandTitle { margin: 12px 0; display: grid; grid-template-columns: minmax(0, 420px) 32px; gap: 6px; }
+.slotGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; max-height: 340px; overflow: auto; }
+.slotGrid label { min-height: 54px; padding: 8px; display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 9px; background: #fafbfc; font-size: 12px; }
+.slotGrid label > span { display: flex; flex-direction: column; gap: 2px; }
+.slotGrid strong { font-size: 12px; }
+.slotGrid small { color: var(--muted); font-size: 12px; }
+.chain { white-space: nowrap; }
+.chain input[type='checkbox'] { width: 16px; height: 16px; flex: 0 0 auto; padding: 0; }
+@media (max-width: 1200px) { .dayAssignments { grid-template-columns: repeat(7, 128px); } }

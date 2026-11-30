@@ -1,0 +1,42 @@
+.hero { min-height: 160px; padding: 29px 31px; display: flex; align-items: center; justify-content: space-between; gap: 30px; border: 1px solid rgb(255 255 255 / 75%); border-radius: 25px; background: var(--surface); box-shadow: var(--shadow-soft); backdrop-filter: blur(22px); }
+.hero h1 { margin: 8px 0 9px; font-size: 32px; letter-spacing: -0.05em; }
+.hero h1 em { color: var(--accent); font-style: normal; }
+.hero p { max-width: 680px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.hero > div:last-child { display: flex; gap: 8px; }
+.hero a { text-decoration: none; }
+.metrics { margin-top: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.metrics article > div:first-child { display: flex; align-items: baseline; justify-content: space-between; }
+.metrics article strong { margin: 0; font-size: 19px; }
+.metrics small { margin-top: 8px; display: block; color: var(--muted); font-size: 12px; }
+.sections { margin-top: 14px; }
+.sections a { color: var(--accent); text-decoration: none; font-size: 12px; }
+.job { min-height: 62px; padding: 10px 4px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); }
+.job > span { display: flex; flex-direction: column; gap: 4px; }
+.job strong { font-size: 13px; }
+.job small { color: var(--muted); font-size: 12px; }
+.job > span:last-child { align-items: flex-end; }
+.job b { color: var(--muted); font-size: 12px; }
+.job em { color: var(--accent); font-size: 13px; font-style: normal; font-weight: 700; }
+.workflow { margin-top: 14px; padding: 17px 20px; display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid rgb(255 255 255 / 75%); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-soft); }
+.workflow div { position: relative; display: flex; align-items: center; gap: 8px; color: var(--subtle); font-size: 12px; }
+.workflow div:not(:last-child)::after { content: ''; position: absolute; right: 9px; width: 24%; height: 1px; background: var(--line-strong); }
+.workflow span { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: #eceef2; }
+.workflow .done { color: var(--success); }
+.workflow .done span { background: var(--success-soft); }
+.workflow .current { color: var(--accent); }
+.workflow .current span { background: var(--accent-soft); box-shadow: 0 0 0 4px rgb(89 100 216 / 7%); }
+
+@media (max-width: 1000px) {
+  .hero { flex-wrap: wrap; gap: 18px; }
+  .hero > div { min-width: 0; }
+  .hero > div:last-child { flex-wrap: wrap; }
+  .workflow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .workflow div::after { display: none; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 20px 16px; border-radius: 16px; }
+  .hero h1 { font-size: 25px; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; }
+  .job { gap: 10px; flex-wrap: wrap; }
+}

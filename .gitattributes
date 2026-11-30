@@ -1,0 +1,3 @@
+# Preserve the byte-for-byte fixture checksums across checkouts.
+examples/school_data/*.csv -text
+*.sh text eol=lf

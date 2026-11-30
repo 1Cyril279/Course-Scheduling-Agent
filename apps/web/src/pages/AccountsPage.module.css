@@ -1,0 +1,448 @@
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin: 24px 0 18px;
+  padding: 5px;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  background: #e9ebef;
+  border-radius: 12px;
+}
+.tabs button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 9px 22px;
+  border: 0;
+  background: transparent;
+  border-radius: 9px;
+  color: var(--muted);
+  font-weight: 650;
+}
+.tabs button[aria-selected="true"],
+.tabs button[aria-pressed="true"] {
+  background: white;
+  color: var(--text);
+  box-shadow: 0 2px 8px #1826370d;
+}
+.schoolBadge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  color: var(--muted);
+  background: #ffffff90;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.section {
+  padding: 22px;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.toolbar h2 {
+  margin: 0 0 5px;
+  font-size: 20px;
+}
+.toolbar p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.toolbar > div:first-child,
+.search {
+  margin-right: auto;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.search input {
+  min-width: 0;
+  width: 210px;
+  padding: 9px 0;
+  border: none;
+  background: transparent;
+  outline-offset: 4px;
+}
+.toolbar select,
+.form select,
+.form input:not([type="checkbox"]) {
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+}
+.tableScroll {
+  overflow: auto;
+}
+.table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+.table th {
+  padding: 12px 14px;
+  color: var(--muted);
+  background: #f5f6f8;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.table td {
+  padding: 16px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.table strong {
+  font-weight: 650;
+}
+.table small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.table pre {
+  max-width: 420px;
+  max-height: 240px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+}
+.rowActions {
+  display: flex;
+  gap: 12px;
+  white-space: nowrap;
+}
+.rowActions button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #415ab0;
+  font-size: 13px;
+}
+.rowActions button:disabled {
+  color: #a8adb7;
+  cursor: default;
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.pager > div {
+  display: flex;
+  gap: 8px;
+}
+.success {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: var(--success);
+  background: var(--success-soft);
+  font-size: 13px;
+}
+.roleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 16px;
+}
+.roleCard {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #ffffffb0;
+}
+.roleHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #576899;
+}
+.roleHeading h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+}
+.roleHeading small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.roleHeading > span {
+  margin-left: auto;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.permissionTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 20px 0;
+}
+.permissionTags span {
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 11px;
+  background: #f0f2f7;
+  color: #526179;
+}
+.roleCard footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+.dangerButton {
+  margin-left: auto;
+  padding: 8px;
+  color: var(--danger);
+  background: none;
+  border: 0;
+}
+.matrix {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.matrix summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: 88vh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--text);
+  background: #fbfcfe;
+  box-shadow: 0 24px 80px #18263733;
+}
+.dialog::backdrop {
+  background: #17223866;
+  backdrop-filter: blur(4px);
+}
+.dialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.dialogHeader h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.iconButton {
+  display: flex;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+}
+.form > label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.form > label.inline {
+  flex-direction: row;
+  align-items: center;
+}
+.form p {
+  margin: 0;
+}
+.form small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.form legend {
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  padding-top: 8px;
+}
+.notice {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #edf1fa;
+  color: #5b6a84;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.password {
+  padding: 18px;
+  border: 1px dashed #a9b7d5;
+  border-radius: 10px;
+  font-family: monospace;
+  font-size: 19px;
+  letter-spacing: 0.02em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.security {
+  max-width: 680px;
+  margin: 50px auto;
+  padding: 28px;
+}
+.security h1 {
+  margin: 12px 0 10px;
+  font-size: 26px;
+}
+.security > p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.security .form {
+  padding: 20px 0 0;
+}
+.securityShell {
+  min-height: 100vh;
+  padding: 32px;
+  background: #f3f5fa;
+}
+.securityFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+}
+.securityFooter a {
+  color: #415ab0;
+  font-size: 13px;
+}
+@media (max-width: 700px) {
+  .section {
+    padding: 14px;
+  }
+  .toolbar {
+    gap: 9px;
+  }
+  .search {
+    width: 100%;
+  }
+  .search input {
+    width: 100%;
+    flex: 1;
+  }
+  .schoolBadge {
+    display: none;
+  }
+  .tabs button {
+    padding: 9px 15px;
+  }
+  .checks {
+    grid-template-columns: 1fr;
+  }
+  .security {
+    margin: 16px auto;
+    padding: 20px;
+  }
+  .pager {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+.teacherPicker {
+  max-height: 280px;
+  overflow: auto;
+  display: grid;
+  gap: 10px;
+}
+.teacherPicker label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.teacherPicker small {
+  margin-left: auto;
+}
+.table input,
+.table select {
+  width: 150px;
+}
+
+.wideDialog {
+  width: min(1100px, calc(100vw - 32px));
+}
+
+.batchTable {
+  min-width: 1500px;
+}
+.batchTable td {
+  padding: 12px 14px;
+}
+.batchTable th:nth-last-child(2),
+.batchTable td:nth-last-child(2) {
+  min-width: 240px;
+}
+.batchTable th:last-child,
+.batchTable td:last-child {
+  min-width: 160px;
+}
+.wideDialog .form > .button {
+  max-width: 100%;
+  height: auto;
+  min-height: 36px;
+  padding: 9px 14px;
+  white-space: normal;
+}

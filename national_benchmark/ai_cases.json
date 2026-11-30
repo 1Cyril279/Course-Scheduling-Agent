@@ -1,0 +1,596 @@
+[
+  {
+    "id": "A01",
+    "group": "完整",
+    "original": "高二1班数学每周3节。教师周上限13节。生效日期2026-11-11至2026-12-11。",
+    "initial": {
+      "periods": 3,
+      "weekly_cap": 13,
+      "start": "2026-11-11",
+      "end": "2026-12-11"
+    },
+    "expected": {
+      "periods": 3,
+      "weekly_cap": 13,
+      "start": "2026-11-11",
+      "end": "2026-12-11"
+    },
+    "needs": [],
+    "reply": "",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A02",
+    "group": "缺项",
+    "original": "高二1班数学每周3节。生效日期2026-11-11至2026-12-11。教师周上限待教务确认。",
+    "initial": {
+      "periods": 3,
+      "weekly_cap": null,
+      "start": "2026-11-11",
+      "end": "2026-12-11"
+    },
+    "expected": {
+      "periods": 3,
+      "weekly_cap": 13,
+      "start": "2026-11-11",
+      "end": "2026-12-11"
+    },
+    "needs": [
+      "weekly_cap"
+    ],
+    "reply": "周上限为13节。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A03",
+    "group": "冲突",
+    "original": "高二1班数学每周3节。通知甲：教师周上限13节。通知乙：教师周上限16节。生效日期2026-11-11至2026-12-11。两份通知同级，请教务裁定。",
+    "initial": {
+      "periods": 3,
+      "weekly_cap": null,
+      "start": "2026-11-11",
+      "end": "2026-12-11"
+    },
+    "expected": {
+      "periods": 3,
+      "weekly_cap": 13,
+      "start": "2026-11-11",
+      "end": "2026-12-11"
+    },
+    "needs": [
+      "weekly_cap"
+    ],
+    "reply": "以通知甲为准，周上限为13节。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A04",
+    "group": "否定与跨表",
+    "original": "取消旧通知的每周4节安排，按附表甲执行。附表甲第1行：数学每周3节，教师周上限13节。旧日期已取消，教务尚未确认新日期。",
+    "initial": {
+      "periods": 3,
+      "weekly_cap": 13,
+      "start": null,
+      "end": null
+    },
+    "expected": {
+      "periods": 3,
+      "weekly_cap": 13,
+      "start": "2026-11-11",
+      "end": "2026-12-11"
+    },
+    "needs": [
+      "start",
+      "end"
+    ],
+    "reply": "新日期是2026-11-11至2026-12-11。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A05",
+    "group": "完整",
+    "original": "高二2班物理每周4节。教师周上限14节。生效日期2026-11-12至2026-12-12。",
+    "initial": {
+      "periods": 4,
+      "weekly_cap": 14,
+      "start": "2026-11-12",
+      "end": "2026-12-12"
+    },
+    "expected": {
+      "periods": 4,
+      "weekly_cap": 14,
+      "start": "2026-11-12",
+      "end": "2026-12-12"
+    },
+    "needs": [],
+    "reply": "",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A06",
+    "group": "缺项",
+    "original": "高二2班物理每周4节。生效日期2026-11-12至2026-12-12。教师周上限待教务确认。",
+    "initial": {
+      "periods": 4,
+      "weekly_cap": null,
+      "start": "2026-11-12",
+      "end": "2026-12-12"
+    },
+    "expected": {
+      "periods": 4,
+      "weekly_cap": 14,
+      "start": "2026-11-12",
+      "end": "2026-12-12"
+    },
+    "needs": [
+      "weekly_cap"
+    ],
+    "reply": "周上限为14节。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A07",
+    "group": "冲突",
+    "original": "高二2班物理每周4节。通知甲：教师周上限14节。通知乙：教师周上限17节。生效日期2026-11-12至2026-12-12。两份通知同级，请教务裁定。",
+    "initial": {
+      "periods": 4,
+      "weekly_cap": null,
+      "start": "2026-11-12",
+      "end": "2026-12-12"
+    },
+    "expected": {
+      "periods": 4,
+      "weekly_cap": 14,
+      "start": "2026-11-12",
+      "end": "2026-12-12"
+    },
+    "needs": [
+      "weekly_cap"
+    ],
+    "reply": "以通知甲为准，周上限为14节。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A08",
+    "group": "否定与跨表",
+    "original": "取消旧通知的每周5节安排，按附表甲执行。附表甲第2行：物理每周4节，教师周上限14节。旧日期已取消，教务尚未确认新日期。",
+    "initial": {
+      "periods": 4,
+      "weekly_cap": 14,
+      "start": null,
+      "end": null
+    },
+    "expected": {
+      "periods": 4,
+      "weekly_cap": 14,
+      "start": "2026-11-12",
+      "end": "2026-12-12"
+    },
+    "needs": [
+      "start",
+      "end"
+    ],
+    "reply": "新日期是2026-11-12至2026-12-12。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A09",
+    "group": "完整",
+    "original": "高二3班化学每周5节。教师周上限15节。生效日期2026-11-13至2026-12-13。",
+    "initial": {
+      "periods": 5,
+      "weekly_cap": 15,
+      "start": "2026-11-13",
+      "end": "2026-12-13"
+    },
+    "expected": {
+      "periods": 5,
+      "weekly_cap": 15,
+      "start": "2026-11-13",
+      "end": "2026-12-13"
+    },
+    "needs": [],
+    "reply": "",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A10",
+    "group": "缺项",
+    "original": "高二3班化学每周5节。生效日期2026-11-13至2026-12-13。教师周上限待教务确认。",
+    "initial": {
+      "periods": 5,
+      "weekly_cap": null,
+      "start": "2026-11-13",
+      "end": "2026-12-13"
+    },
+    "expected": {
+      "periods": 5,
+      "weekly_cap": 15,
+      "start": "2026-11-13",
+      "end": "2026-12-13"
+    },
+    "needs": [
+      "weekly_cap"
+    ],
+    "reply": "周上限为15节。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A11",
+    "group": "冲突",
+    "original": "高二3班化学每周5节。通知甲：教师周上限15节。通知乙：教师周上限18节。生效日期2026-11-13至2026-12-13。两份通知同级，请教务裁定。",
+    "initial": {
+      "periods": 5,
+      "weekly_cap": null,
+      "start": "2026-11-13",
+      "end": "2026-12-13"
+    },
+    "expected": {
+      "periods": 5,
+      "weekly_cap": 15,
+      "start": "2026-11-13",
+      "end": "2026-12-13"
+    },
+    "needs": [
+      "weekly_cap"
+    ],
+    "reply": "以通知甲为准，周上限为15节。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A12",
+    "group": "否定与跨表",
+    "original": "取消旧通知的每周6节安排，按附表甲执行。附表甲第3行：化学每周5节，教师周上限15节。旧日期已取消，教务尚未确认新日期。",
+    "initial": {
+      "periods": 5,
+      "weekly_cap": 15,
+      "start": null,
+      "end": null
+    },
+    "expected": {
+      "periods": 5,
+      "weekly_cap": 15,
+      "start": "2026-11-13",
+      "end": "2026-12-13"
+    },
+    "needs": [
+      "start",
+      "end"
+    ],
+    "reply": "新日期是2026-11-13至2026-12-13。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A13",
+    "group": "完整",
+    "original": "高二4班英语每周6节。教师周上限16节。生效日期2026-11-14至2026-12-14。",
+    "initial": {
+      "periods": 6,
+      "weekly_cap": 16,
+      "start": "2026-11-14",
+      "end": "2026-12-14"
+    },
+    "expected": {
+      "periods": 6,
+      "weekly_cap": 16,
+      "start": "2026-11-14",
+      "end": "2026-12-14"
+    },
+    "needs": [],
+    "reply": "",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A14",
+    "group": "缺项",
+    "original": "高二4班英语每周6节。生效日期2026-11-14至2026-12-14。教师周上限待教务确认。",
+    "initial": {
+      "periods": 6,
+      "weekly_cap": null,
+      "start": "2026-11-14",
+      "end": "2026-12-14"
+    },
+    "expected": {
+      "periods": 6,
+      "weekly_cap": 16,
+      "start": "2026-11-14",
+      "end": "2026-12-14"
+    },
+    "needs": [
+      "weekly_cap"
+    ],
+    "reply": "周上限为16节。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A15",
+    "group": "冲突",
+    "original": "高二4班英语每周6节。通知甲：教师周上限16节。通知乙：教师周上限19节。生效日期2026-11-14至2026-12-14。两份通知同级，请教务裁定。",
+    "initial": {
+      "periods": 6,
+      "weekly_cap": null,
+      "start": "2026-11-14",
+      "end": "2026-12-14"
+    },
+    "expected": {
+      "periods": 6,
+      "weekly_cap": 16,
+      "start": "2026-11-14",
+      "end": "2026-12-14"
+    },
+    "needs": [
+      "weekly_cap"
+    ],
+    "reply": "以通知甲为准，周上限为16节。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A16",
+    "group": "否定与跨表",
+    "original": "取消旧通知的每周7节安排，按附表甲执行。附表甲第4行：英语每周6节，教师周上限16节。旧日期已取消，教务尚未确认新日期。",
+    "initial": {
+      "periods": 6,
+      "weekly_cap": 16,
+      "start": null,
+      "end": null
+    },
+    "expected": {
+      "periods": 6,
+      "weekly_cap": 16,
+      "start": "2026-11-14",
+      "end": "2026-12-14"
+    },
+    "needs": [
+      "start",
+      "end"
+    ],
+    "reply": "新日期是2026-11-14至2026-12-14。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A17",
+    "group": "完整",
+    "original": "高二5班地理每周7节。教师周上限17节。生效日期2026-11-15至2026-12-15。",
+    "initial": {
+      "periods": 7,
+      "weekly_cap": 17,
+      "start": "2026-11-15",
+      "end": "2026-12-15"
+    },
+    "expected": {
+      "periods": 7,
+      "weekly_cap": 17,
+      "start": "2026-11-15",
+      "end": "2026-12-15"
+    },
+    "needs": [],
+    "reply": "",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A18",
+    "group": "缺项",
+    "original": "高二5班地理每周7节。生效日期2026-11-15至2026-12-15。教师周上限待教务确认。",
+    "initial": {
+      "periods": 7,
+      "weekly_cap": null,
+      "start": "2026-11-15",
+      "end": "2026-12-15"
+    },
+    "expected": {
+      "periods": 7,
+      "weekly_cap": 17,
+      "start": "2026-11-15",
+      "end": "2026-12-15"
+    },
+    "needs": [
+      "weekly_cap"
+    ],
+    "reply": "周上限为17节。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A19",
+    "group": "冲突",
+    "original": "高二5班地理每周7节。通知甲：教师周上限17节。通知乙：教师周上限20节。生效日期2026-11-15至2026-12-15。两份通知同级，请教务裁定。",
+    "initial": {
+      "periods": 7,
+      "weekly_cap": null,
+      "start": "2026-11-15",
+      "end": "2026-12-15"
+    },
+    "expected": {
+      "periods": 7,
+      "weekly_cap": 17,
+      "start": "2026-11-15",
+      "end": "2026-12-15"
+    },
+    "needs": [
+      "weekly_cap"
+    ],
+    "reply": "以通知甲为准，周上限为17节。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A20",
+    "group": "否定与跨表",
+    "original": "取消旧通知的每周8节安排，按附表甲执行。附表甲第5行：地理每周7节，教师周上限17节。旧日期已取消，教务尚未确认新日期。",
+    "initial": {
+      "periods": 7,
+      "weekly_cap": 17,
+      "start": null,
+      "end": null
+    },
+    "expected": {
+      "periods": 7,
+      "weekly_cap": 17,
+      "start": "2026-11-15",
+      "end": "2026-12-15"
+    },
+    "needs": [
+      "start",
+      "end"
+    ],
+    "reply": "新日期是2026-11-15至2026-12-15。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A21",
+    "group": "完整",
+    "original": "高二6班生物每周8节。教师周上限18节。生效日期2026-11-16至2026-12-16。",
+    "initial": {
+      "periods": 8,
+      "weekly_cap": 18,
+      "start": "2026-11-16",
+      "end": "2026-12-16"
+    },
+    "expected": {
+      "periods": 8,
+      "weekly_cap": 18,
+      "start": "2026-11-16",
+      "end": "2026-12-16"
+    },
+    "needs": [],
+    "reply": "",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A22",
+    "group": "缺项",
+    "original": "高二6班生物每周8节。生效日期2026-11-16至2026-12-16。教师周上限待教务确认。",
+    "initial": {
+      "periods": 8,
+      "weekly_cap": null,
+      "start": "2026-11-16",
+      "end": "2026-12-16"
+    },
+    "expected": {
+      "periods": 8,
+      "weekly_cap": 18,
+      "start": "2026-11-16",
+      "end": "2026-12-16"
+    },
+    "needs": [
+      "weekly_cap"
+    ],
+    "reply": "周上限为18节。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A23",
+    "group": "冲突",
+    "original": "高二6班生物每周8节。通知甲：教师周上限18节。通知乙：教师周上限21节。生效日期2026-11-16至2026-12-16。两份通知同级，请教务裁定。",
+    "initial": {
+      "periods": 8,
+      "weekly_cap": null,
+      "start": "2026-11-16",
+      "end": "2026-12-16"
+    },
+    "expected": {
+      "periods": 8,
+      "weekly_cap": 18,
+      "start": "2026-11-16",
+      "end": "2026-12-16"
+    },
+    "needs": [
+      "weekly_cap"
+    ],
+    "reply": "以通知甲为准，周上限为18节。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "A24",
+    "group": "否定与跨表",
+    "original": "取消旧通知的每周9节安排，按附表甲执行。附表甲第6行：生物每周8节，教师周上限18节。旧日期已取消，教务尚未确认新日期。",
+    "initial": {
+      "periods": 8,
+      "weekly_cap": 18,
+      "start": null,
+      "end": null
+    },
+    "expected": {
+      "periods": 8,
+      "weekly_cap": 18,
+      "start": "2026-11-16",
+      "end": "2026-12-16"
+    },
+    "needs": [
+      "start",
+      "end"
+    ],
+    "reply": "新日期是2026-11-16至2026-12-16。",
+    "equivalents": {
+      "start": "YYYY-MM-DD",
+      "end": "YYYY-MM-DD"
+    }
+  }
+]

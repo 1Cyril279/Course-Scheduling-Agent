@@ -1,0 +1,64 @@
+.catalogPanel { margin-bottom: 16px; }
+.categoryTabs { margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 7px; }
+.categoryTabs button { height: 34px; padding: 0 13px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); background: #f3f5f7; font-size: 12px; }
+.categoryTabs .selectedTab { border-color: var(--accent); color: white; background: var(--accent); }
+.templateGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.templateCard { min-height: 138px; padding: 15px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; border: 1px solid var(--line); border-radius: 14px; text-align: left; background: #f8f9fb; }
+.templateCard:hover { border-color: rgb(89 100 216 / 38%); background: var(--accent-soft); }
+.templateCard > span { color: var(--accent); font-size: 12px; font-weight: 700; }
+.templateCard strong { font-size: 15px; }
+.templateCard p { margin: 0; flex: 1; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.templateCard small { color: var(--muted); font-size: 12px; }
+.tableWrap { overflow-x: auto; }
+.tableWrap table { min-width: 1080px; }
+.rowActions { display: flex; gap: 5px; }
+.rowActions button { height: 32px; padding: 0 9px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: white; font-size: 12px; white-space: nowrap; }
+.editor { width: min(940px, calc(100vw - 48px)); }
+.editorBody { display: flex; flex-direction: column; gap: 18px; }
+.editorBody section { padding-top: 3px; }
+.editorBody section + section { padding-top: 17px; border-top: 1px solid var(--line); }
+.editorBody h3 { margin: 0 0 11px; font-size: 15px; }
+.editorTemplates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 7px; }
+.editorTemplates button { min-height: 58px; padding: 9px 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; border: 1px solid var(--line); border-radius: 10px; text-align: left; background: #f7f8fa; }
+.editorTemplates button:disabled { cursor: default; opacity: 0.72; }
+.editorTemplates strong { font-size: 12px; }
+.editorTemplates span { color: var(--muted); font-size: 12px; }
+.editorTemplates .selectedTemplate { border-color: var(--accent); color: white; background: var(--accent); }
+.editorTemplates .selectedTemplate span { color: rgb(255 255 255 / 78%); }
+.templateDescription { margin: 9px 0 0; color: var(--muted); font-size: 12px; }
+.segmented { margin-bottom: 11px; padding: 4px; display: inline-flex; flex-wrap: wrap; gap: 4px; border-radius: 10px; background: #edf0f4; }
+.segmented button { height: 32px; padding: 0 13px; border: 0; border-radius: 7px; color: var(--muted); background: transparent; font-size: 12px; }
+.segmented .activeSegment { color: white; background: var(--accent); }
+.field { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 12px; }
+.field input, .field select { width: 100%; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; background: #f8f9fa; font-size: 13px; }
+.multiSelect { display: flex; flex-direction: column; gap: 7px; }
+.multiSelect > label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 12px; }
+.multiSelect > label input { height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; background: white; font-size: 13px; }
+.multiSelect > small { color: var(--muted); font-size: 12px; }
+.optionList { max-height: 190px; padding: 7px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; overflow: auto; border: 1px solid var(--line); border-radius: 11px; background: #f4f6f8; }
+.optionList > label { min-height: 48px; padding: 8px 10px; display: grid; grid-template-columns: 18px 1fr; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 8px; background: white; cursor: pointer; }
+.optionList > label input { width: 16px; height: 16px; }
+.optionList > label > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.optionList strong { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.optionList small { color: var(--muted); font-size: 12px; }
+.optionList .checkedOption { border-color: var(--accent); background: var(--accent-soft); }
+.optionList > p { margin: 8px; color: var(--muted); font-size: 12px; }
+.slotActions { margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.slotActions button { height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: white; font-size: 12px; }
+.slotGrid { display: grid; overflow: hidden; border: 1px solid var(--line); border-radius: 11px; background: white; }
+.slotGrid > * { min-height: 44px; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.slotCorner, .periodLabel { padding: 7px 9px; display: flex; flex-direction: column; justify-content: center; background: #f5f7f9; }
+.slotCorner { font-size: 12px; font-weight: 700; }
+.periodLabel strong { font-size: 12px; }
+.periodLabel small { color: var(--muted); font-size: 11px; }
+.dayButton { background: #f5f7f9; font-size: 12px; font-weight: 700; }
+.slotGrid > button:not(.dayButton) { color: var(--muted); background: white; font-size: 11px; }
+.slotGrid > button.selectedSlot { color: white; background: var(--accent); }
+.noExtra { padding: 13px; border-radius: 10px; color: var(--muted); background: #f3f5f7; font-size: 12px; }
+.summary { padding: 15px !important; border: 0 !important; border-radius: 12px; background: var(--success-soft); }
+.summary span { display: block; margin-bottom: 4px; color: var(--success); font-size: 12px; font-weight: 700; }
+.summary strong { font-size: 14px; line-height: 1.55; }
+
+@media (max-width: 600px) {
+  .optionList { grid-template-columns: minmax(0, 1fr); }
+}

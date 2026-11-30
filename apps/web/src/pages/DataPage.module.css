@@ -1,0 +1,13 @@
+.tabPanel { margin-bottom: 14px; }
+.modal { width: min(860px, calc(100vw - 50px)); }
+.fieldLabel { display: block; margin-bottom: 7px; color: var(--muted); font-size: 12px; }
+.checkboxGroup { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.checkboxGroup legend { padding: 0 5px; color: var(--muted); font-size: 12px; }
+.checkboxGroup > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.checkboxGroup label { min-height: 34px; padding: 0 10px; display: inline-flex; flex-direction: row; align-items: center; gap: 6px; border-radius: 8px; color: var(--text); background: #f4f6f8; font-size: 12px; cursor: pointer; }
+.checkboxGroup input { width: 16px !important; min-height: 16px !important; }
+.switch { justify-content: flex-end; }
+.switch > span { min-height: 40px; display: flex; align-items: center; gap: 7px; color: var(--text); }
+.switch input { width: 17px !important; min-height: 17px !important; }
+.rowActions { display: flex; gap: 5px; white-space: nowrap; }
+.rowActions button { height: 28px; padding: 0 9px; font-size: 12px; }

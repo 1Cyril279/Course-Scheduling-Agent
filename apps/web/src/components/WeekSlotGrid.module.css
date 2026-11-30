@@ -1,0 +1,20 @@
+.slotEditor { min-width: 0; max-width: 100%; }
+.slotActions { margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.slotActions button { min-height: 32px; padding: 0 10px; flex: 0 0 auto; white-space: nowrap; border: 1px solid var(--line); border-radius: 8px; background: white; font-size: 12px; }
+.slotGrid { display: grid; overflow-x: auto; border: 1px solid var(--line); border-radius: 11px; background: white; }
+.slotGrid > * { min-height: 44px; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.slotCorner, .periodLabel { padding: 7px 9px; display: flex; flex-direction: column; justify-content: center; background: #f5f7f9; }
+.slotCorner { font-size: 12px; font-weight: 700; }
+.periodLabel strong { font-size: 12px; }
+.periodLabel small { color: var(--muted); font-size: 11px; }
+.dayButton { background: #f5f7f9; font-size: 12px; font-weight: 700; }
+.slotGrid > button:not(.dayButton) { color: var(--muted); background: white; font-size: 11px; }
+.slotGrid > button.selectedSlot { color: white; background: var(--accent); }
+.dayColumns { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 7px; }
+.dayColumns section { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: white; }
+.dayColumns section > button { width: 100%; min-height: 42px; padding: 7px 9px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; border: 0; border-bottom: 1px solid var(--line); background: white; color: var(--muted); font-size: 12px; }
+.dayColumns section > .dayButton { align-items: center; background: #f5f7f9; color: var(--text); font-weight: 700; }
+.dayColumns section > button strong { color: inherit; font-size: 12px; }
+.dayColumns section > button small { color: inherit; font-size: 11px; }
+.dayColumns section > button span { margin-top: 2px; font-size: 11px; }
+.dayColumns section > button.selectedSlot { color: white; background: var(--accent); }

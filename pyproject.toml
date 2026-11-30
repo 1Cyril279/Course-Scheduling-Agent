@@ -1,0 +1,100 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "high-school-scheduler"
+version = "0.1.0"
+description = "Constraint-based timetabling for Chinese high schools"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Chen Siyu" }]
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "alembic>=1.14",
+  "argon2-cffi>=23.1",
+  "boto3>=1.35",
+  "celery>=5.4",
+  "cryptography>=50.0.2",
+  "fastapi>=0.115",
+  "httpx>=0.28",
+  "jsonschema>=4.23,<5",
+  "openpyxl>=3.1",
+  "orjson>=3.10",
+  "ortools>=9.12",
+  "prometheus-client>=0.21",
+  "psycopg[binary]>=3.2",
+  "pypdf>=6.19.0",
+  "pydantic-settings>=2.7",
+  "python-docx>=1.1",
+  "python-multipart>=0.0.20",
+  "redis>=5.2",
+  "reportlab>=4.2",
+  "sqlalchemy>=2.0",
+  "uvicorn[standard]>=0.34",
+  "urllib3>=2.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.14",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.25",
+  "ruff>=0.9",
+]
+ocr = [
+  "paddleocr[doc-parser]>=3.3,<4",
+  "paddlepaddle>=3.0,<4",
+]
+
+[project.urls]
+Repository = "https://github.com/iStoryOfSpring/Course-Scheduling-Agent"
+Issues = "https://github.com/iStoryOfSpring/Course-Scheduling-Agent/issues"
+
+[tool.setuptools.packages.find]
+include = ["backend*", "apps*"]
+
+[tool.setuptools.package-data]
+backend = ["assets/fonts/*.ttf", "assets/fonts/*.txt", "assets/fonts/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = [
+  # FastAPI's dependency injection is intentionally expressed as default values.
+  "B008",
+]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]
+exclude = ["migrations"]
+
+[[tool.mypy.overrides]]
+module = [
+  "boto3.*",
+  "botocore.*",
+  "celery.*",
+  "numpy",
+  "numpy.*",
+  "openpyxl.*",
+  "ortools",
+  "ortools.*",
+  "PIL.*",
+  "reportlab.*",
+  "paddleocr.*",
+  "pypdf.*",
+  "docx.*",
+  "cryptography.*",
+  "jsonschema.*",
+]
+ignore_missing_imports = true
+follow_imports = "skip"

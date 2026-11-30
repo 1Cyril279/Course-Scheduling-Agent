@@ -1,0 +1,10 @@
+.editor { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.editor p { font-size: 12px; line-height: 1.6; }
+.editor summary { padding: 8px 0; cursor: pointer; font-weight: 650; }
+.editor fieldset { min-width: 0; margin: 10px 0; padding: 12px; display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); border-radius: 10px; }
+.editor label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+.editor input, .editor select { min-width: 0; max-width: 100%; min-height: 34px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 7px; background: white; }
+.editor input[type='checkbox'] { align-self: flex-start; min-height: 0; }
+.editor button { cursor: pointer; min-height: 30px; }
+.editor th { white-space: nowrap; font-size: 12px; }
+.editor td input { width: 140px; }

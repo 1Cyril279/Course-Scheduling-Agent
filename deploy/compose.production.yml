@@ -1,0 +1,174 @@
+name: scheduler-production
+x-logging: &logging
+  driver: json-file
+  options: {max-size: "10m", max-file: "5"}
+x-app-env: &app-env
+  APP_ENV: production
+  APP_SECRET: ${APP_SECRET:?required}
+  AI_CREDENTIAL_MASTER_KEY: ${AI_CREDENTIAL_MASTER_KEY:?required}
+  BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:?required}
+  DATABASE_URL: postgresql+psycopg://scheduler_app:${APP_DB_PASSWORD:?required}@postgres:5432/scheduler
+  REDIS_URL: redis://:${REDIS_PASSWORD:?required}@redis:6379/0
+  OBJECT_STORAGE_DRIVER: s3
+  OBJECT_STORAGE_ENDPOINT: http://minio:9000
+  OBJECT_STORAGE_ACCESS_KEY: ${OBJECT_STORAGE_ACCESS_KEY:?required}
+  OBJECT_STORAGE_SECRET_KEY: ${OBJECT_STORAGE_SECRET_KEY:?required}
+  OBJECT_STORAGE_BUCKET: scheduler
+  WEB_ORIGIN: https://${SERVER_NAME:?required}
+  COOKIE_SECURE: "true"
+  SEED_DEMO: "false"
+  USE_CELERY: "true"
+  AI_RUN_INLINE: "false"
+  OCR_USE_DOC_UNWARPING: ${OCR_USE_DOC_UNWARPING:-false}
+  OCR_PROFILE: ${OCR_PROFILE:-cpu}
+  SOLVER_NUM_WORKERS: ${SOLVER_NUM_WORKERS:-2}
+  JOB_HEARTBEAT_SECONDS: "15"
+  JOB_LEASE_SECONDS: "120"
+x-app: &app
+  image: scheduler-api:production
+  build: {context: .., dockerfile: deploy/api.Dockerfile}
+  environment: *app-env
+  restart: unless-stopped
+  logging: *logging
+  networks: [backend]
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+    storage-init: {condition: service_completed_successfully}
+    redis: {condition: service_healthy}
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:?use a pinned postgres17 image digest}
+    environment:
+      POSTGRES_DB: scheduler
+      POSTGRES_USER: scheduler_root
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?required}
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U scheduler_root -d scheduler"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+    logging: *logging
+    networks: [backend]
+  redis:
+    image: ${REDIS_IMAGE:?use a pinned redis7 image digest}
+    environment: {REDIS_PASSWORD: "${REDIS_PASSWORD:?required}"}
+    command: [sh, -c, 'exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"']
+    volumes: ["redis_data:/data"]
+    healthcheck:
+      test: [CMD-SHELL, 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+    logging: *logging
+    networks: [backend]
+  minio:
+    image: ${MINIO_IMAGE:?use a pinned minio image digest}
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: ${OBJECT_STORAGE_ACCESS_KEY:?required}
+      MINIO_ROOT_PASSWORD: ${OBJECT_STORAGE_SECRET_KEY:?required}
+    volumes: ["minio_data:/data"]
+    restart: unless-stopped
+    logging: *logging
+    networks: [backend]
+  db-roles:
+    image: scheduler-api:production
+    build: {context: .., dockerfile: deploy/api.Dockerfile}
+    command: python -m scripts.configure_database_roles
+    environment:
+      ADMIN_DATABASE_URL: postgresql://scheduler_root:${POSTGRES_ADMIN_PASSWORD:?required}@postgres:5432/scheduler
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?required}
+      MIGRATOR_DB_PASSWORD: ${MIGRATOR_DB_PASSWORD:?required}
+    depends_on: {postgres: {condition: service_healthy}}
+    networks: [backend]
+    logging: *logging
+  migrate:
+    image: scheduler-api:production
+    command: [sh, -c, "alembic upgrade head && python -m scripts.restrict_runtime_grants"]
+    environment:
+      <<: *app-env
+      DATABASE_URL: postgresql+psycopg://scheduler_migrator:${MIGRATOR_DB_PASSWORD:?required}@postgres:5432/scheduler
+    depends_on: {db-roles: {condition: service_completed_successfully}}
+    networks: [backend]
+    logging: *logging
+  storage-init:
+    image: scheduler-api:production
+    command: python -m scripts.initialize_storage
+    environment: *app-env
+    depends_on: {minio: {condition: service_started}}
+    networks: [backend]
+    logging: *logging
+  api:
+    <<: *app
+    command: uvicorn apps.api.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips=*
+    healthcheck:
+      test: [CMD, python, -m, scripts.service_health, api]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+  worker:
+    <<: *app
+    command: celery -A apps.worker.celery_app worker --loglevel=INFO -Q default --concurrency=1 --hostname=default@%h
+    environment: {<<: *app-env, WORKER_KIND: default}
+    healthcheck: &worker-health
+      test: [CMD, python, -m, scripts.service_health, worker]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+  scheduler-worker:
+    <<: *app
+    command: celery -A apps.worker.celery_app worker --loglevel=INFO -Q scheduler --concurrency=1 --hostname=scheduler@%h
+    environment: {<<: *app-env, WORKER_KIND: scheduler}
+    healthcheck: *worker-health
+  ai-worker:
+    <<: *app
+    # Paddle's locked CPU wheels target Linux x86_64.
+    platform: linux/amd64
+    image: scheduler-ai:production
+    build: {context: .., dockerfile: deploy/ocr.Dockerfile}
+    command: celery -A apps.worker.celery_app worker --loglevel=INFO -Q ai --concurrency=1 --hostname=ai@%h
+    environment: {<<: *app-env, WORKER_KIND: ai}
+    healthcheck: *worker-health
+  beat:
+    <<: *app
+    command: celery -A apps.worker.celery_app beat --loglevel=INFO --schedule=/state/celerybeat-schedule
+    environment: {<<: *app-env, WORKER_KIND: beat}
+    volumes: ["beat_state:/state"]
+    healthcheck: *worker-health
+  bootstrap:
+    <<: *app
+    profiles: [tools]
+    restart: "no"
+    environment:
+      <<: *app-env
+      DATABASE_URL: postgresql+psycopg://scheduler_migrator:${MIGRATOR_DB_PASSWORD:?required}@postgres:5432/scheduler
+    entrypoint: [python, -m, scripts.bootstrap_school]
+  web:
+    image: scheduler-web:production
+    build: {context: .., dockerfile: deploy/web.Dockerfile}
+    environment: {SERVER_NAME: "${SERVER_NAME:?required}"}
+    ports: ["443:443"]
+    volumes:
+      - ${TLS_DIR:?required}:/etc/nginx/tls:ro
+      - ./nginx.production.conf.template:/etc/nginx/templates/default.conf.template:ro
+    depends_on: {api: {condition: service_healthy}}
+    restart: unless-stopped
+    logging: *logging
+    networks: [backend]
+    healthcheck:
+      test: [CMD, nginx, -t]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+networks:
+  backend:
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:
+  beat_state:
